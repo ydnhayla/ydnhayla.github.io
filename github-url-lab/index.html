@@ -211,7 +211,7 @@
           <input type="checkbox" id="cl-secrets" data-key="secrets">
           <label for="cl-secrets">
             <span class="cl-title">② <code>.env</code>·API 키는 Gitleaks로 선스캔</span>
-            <span class="cl-desc">공개 저장소라도 병합·요약본에 <code>.env</code>, API 키, 토큰, 이메일이 섞여 있을 수 있습니다. AI에 넣기 전에 <a href="https://github.com/gitleaks/gitleaks" target="_blank" rel="noopener noreferrer">Gitleaks</a>(MIT)로 비밀값을 먼저 찾고(<code>gitleaks detect</code>), 민감 파일은 제외하세요.</span>
+            <span class="cl-desc">공개 저장소라도 병합·요약본에 <code>.env</code>, API 키, 토큰, 이메일이 섞여 있을 수 있습니다. AI에 넣기 전에 <a href="https://github.com/gitleaks/gitleaks" target="_blank" rel="noopener noreferrer">Gitleaks</a>(MIT)로 비밀값을 먼저 찾고(<code>gitleaks git -v</code> 또는 <code>gitleaks dir -v .</code>), 민감 파일은 제외하세요.</span>
           </label>
         </div>
 
