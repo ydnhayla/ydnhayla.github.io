@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>소개 — GitHub 공개 URL 치환기 + AI 투입 전 안전 체크</title>
+<meta name="description" content="GitHub 공개 저장소 주소를 GitDiagram·Gitingest 주소로 바꿔 주고 AI 투입 전 안전 체크 4항목을 점검하는 무료 도구를 만든 이유와 한계.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ydnhayla.github.io/github-url-lab/about.html">
+<meta name="theme-color" content="#2f5d50">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/css/style.css?v=1">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="logo" href="index.html"><span class="mark" aria-hidden="true">換</span><span>GitHub URL 치환·안전 체크</span></a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="index.html#swap">URL 변환</a>
+      <a href="index.html#checklist">안전 체크 4항목</a>
+      <a href="index.html#compare">도구 비교</a>
+      <a href="index.html#faq">자주 묻는 질문</a>
+      <a href="guide.html">정리 글</a>
+      <a href="about.html" aria-current="page">소개</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap prose" style="max-width:900px">
+  <div class="page-head" style="padding-left:0;padding-right:0">
+    <p class="eyebrow"><span class="diamond" aria-hidden="true"></span>ABOUT</p>
+    <h1>“GitHub 주소 한 단어만 바꾸면 된다는데, 안전한지부터 확인하고 싶어서” 만들었습니다</h1>
+    <p>공개 GitHub 저장소를 이해할 때 <b>GitDiagram</b>(코드 지도)과 <b>Gitingest</b>(AI용 요약)는 참 편리합니다. 하지만 주소를 직접 고쳐 입력하는 것도 번거롭고, 더 중요한 것은 <b>아무 저장소나 AI에 넣어도 되는지</b>입니다. 이 도구는 공개 저장소 주소를 붙여넣으면 세 가지 변환 링크를 바로 만들어 주고, AI에 넣기 전에 꼭 확인해야 할 <b>안전 체크 4항목</b>을 같은 화면에서 점검하도록 만들었습니다.</p>
+  </div>
+  <h2>무엇을 하나요</h2>
+  <ul>
+    <li><b>URL 해석과 3가지 링크 변환</b>: <code>github.com/owner/repo</code> 형태(스킴 없음, <code>www</code>, <code>.git</code>, SSH, 하위 경로·쿼리 포함)를 읽어 <code>gitdiagram.com/owner/repo</code>, <code>gitdiagram.com/owner/repo.md</code>, <code>gitingest.com/owner/repo</code>를 만듭니다. 주소 뒤의 경로·<code>.git</code>·http는 다듬고 경고로 알려 줍니다.</li>
+    <li><b>원클릭 복사·새 창 열기</b>: 링크마다 복사 버튼과 새 창 열기 버튼을 두고, 3개 링크를 한 번에 복사할 수도 있습니다.</li>
+    <li><b>AI 투입 전 안전 체크 4항목</b>: ① 비공개·사내·개인정보 저장소 금지 ② <code>.env</code>·API 키 Gitleaks 선스캔 ③ 프롬프트 인젝션 격리 ④ 대형 레포 토큰 폭주 방지. 체크 진행률을 보여 주고 상태는 이 브라우저에만 저장합니다.</li>
+    <li><b>도구 비교와 정리 글</b>: GitDiagram·Gitingest·Repomix 비교표와 자세한 사용법·출처를 <a href="guide.html">정리 글</a>에 두었습니다.</li>
+  </ul>
+  <h2>확인 기준과 한계</h2>
+  <ul>
+    <li>이 도구는 2026년 12월 24일에 확인한 <b>ahmedkhaleel2004/gitdiagram</b>(MIT · ★20.5k), <b>coderamp-labs/gitingest</b>(MIT · ★16.4k), <b>yamadashy/repomix</b>(MIT · ★30.1k), <b>gitleaks/gitleaks</b>(MIT · ★32.1k)의 공식 저장소·정책 문서와 GitHub API를 바탕으로 한 <b>참고용 안내</b>입니다.</li>
+    <li>GitDiagram·Gitingest·Repomix의 요금·한도·개인정보 정책은 서비스 사정에 따라 바뀔 수 있습니다. <code>gitingest.com</code>의 정확한 일일 호출 한도·요금은 공식 README에 없어 <b>[미확인]</b>으로 두었습니다.</li>
+    <li>GitDiagram의 다이어그램은 샘플 파일 기반 LLM 추정이라 간선이 빠지거나 틀릴 수 있습니다. 중요한 판단은 코드 원문으로 확인하세요.</li>
+    <li>이 도구는 <b>GitHub·GitDiagram·Gitingest·Repomix와 제휴하지 않았습니다.</b> 또한 법률·보안 감사를 대체하지 않습니다.</li>
+  </ul>
+  <h2>원칙</h2>
+  <ul>
+    <li>회원가입 없음 · 서버 전송 없음 · 광고·추적 스크립트 없음. 입력한 주소는 브라우저 안에서만 처리되고, 체크리스트 상태만 <code>localStorage</code>에 저장됩니다.</li>
+    <li>모든 문구와 스타일은 직접 작성했습니다. 외부 폰트·이미지·라이브러리를 불러오지 않습니다.</li>
+    <li>공개(public) 저장소만 안내합니다. 비공개·사내·개인정보 저장소는 절대 넣지 마세요.</li>
+  </ul>
+  <a class="backlink" href="index.html#swap">← URL 변환기로 돌아가기</a>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-in">
+    <div>
+      <p class="foot-note">GitHub 공개 URL 치환기 + AI 투입 전 안전 체크 — 2026년 12월 24일 기준 · 참고용 안내이며 GitHub·GitDiagram·Gitingest·Repomix와 제휴하지 않은 독립 도구입니다.</p>
+      <p class="footer-note">공개(public) 저장소만 사용하세요. 외부 서비스의 정책·요금·한도는 바뀔 수 있습니다.</p>
+    </div>
+    <nav class="footer-links" aria-label="하단 메뉴">
+      <a href="guide.html">정리 글</a>
+      <a href="about.html">소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="index.html#swap">URL 변환</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

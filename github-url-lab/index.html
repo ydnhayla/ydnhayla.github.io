@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub 공개 URL 치환기 — GitDiagram·Gitingest 링크 변환 &amp; AI 투입 안전 체크 4항목 | GitHub URL Swap Lab</title>
+<meta name="description" content="공개 GitHub 저장소 주소(github.com/owner/repo)를 붙여넣으면 GitDiagram 코드 지도·AI용 마크다운(.md)·Gitingest 요약 주소로 바로 바꿔 줍니다. AI 투입 전 안전 체크 4항목과 원클릭 복사까지, 100% 브라우저에서 무료로.">
+<link rel="canonical" href="https://ydnhayla.github.io/github-url-lab/">
+<meta name="theme-color" content="#2f5d50">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GitHub 공개 URL 치환기 + AI 투입 전 안전 체크">
+<meta property="og:title" content="GitHub 주소 한 단어만 바꾸면 코드 지도와 AI 요약이 열립니다 — GitDiagram·Gitingest">
+<meta property="og:description" content="github.com/owner/repo를 붙여넣으면 gitdiagram.com·gitingest.com 주소 3가지로 바로 변환. AI 투입 전 안전 체크 4항목과 원클릭 복사까지.">
+<meta property="og:url" content="https://ydnhayla.github.io/github-url-lab/">
+<meta property="og:image" content="https://ydnhayla.github.io/github-url-lab/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/css/style.css?v=1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://ydnhayla.github.io/github-url-lab/#app",
+      "name": "GitHub 공개 URL 치환기 + AI 투입 전 안전 체크",
+      "alternateName": "GitHub URL Swap Lab",
+      "url": "https://ydnhayla.github.io/github-url-lab/",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "inLanguage": "ko",
+      "description": "공개 GitHub 저장소 주소를 GitDiagram 코드 지도·GitDiagram AI용 마크다운(.md)·Gitingest 요약 주소로 바꿔 주고, AI 투입 전 안전 체크 4항목을 함께 점검하는 무료 도구.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": ["GitHub 공개 URL을 GitDiagram·Gitingest 주소로 즉시 변환", "GitDiagram 코드 지도·.md·Gitingest 요약 3가지 링크 원클릭 복사·새 창 열기", "AI 투입 전 안전 체크 4항목 체크리스트", "주소 다듬기 경고(하위 경로·.git·http)", "100% 브라우저 로컬 동작, 서버 전송 0건"]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ydnhayla.github.io/github-url-lab/#faq",
+      "mainEntity": [
+        { "@type": "Question", "name": "GitHub 주소에서 어느 부분을 바꾸나요?", "acceptedAnswer": { "@type": "Answer", "text": "github.com의 hub를 diagram 또는 ingest로 바꾸는 것이 원리입니다. 예를 들어 github.com/owner/repo는 gitdiagram.com/owner/repo, gitdiagram.com/owner/repo.md, gitingest.com/owner/repo가 됩니다. 이 도구는 주소를 붙여넣으면 세 가지 주소를 대신 만들어 줍니다." } },
+        { "@type": "Question", "name": "비공개 저장소도 변환할 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "주소 형식은 같지만 이 도구는 공개(public) 저장소만 안내합니다. GitDiagram은 파일 트리·README·소스 최대 12개를 외부 AI 제공사로 전송하고, Gitingest는 웹에 입력한 비공개 저장소 토큰·코드를 제3자 서버에서 처리하므로 비공개·사내·개인정보 저장소는 넣지 마세요." } },
+        { "@type": "Question", "name": "GitDiagram 다이어그램이 실제 코드와 다를 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "네. GitDiagram은 전체를 정적으로 파싱하지 않고 샘플 파일로 LLM이 추정하기 때문에 간선이 빠지거나 틀릴 수 있습니다. 중요한 판단은 반드시 코드 원문으로 다시 확인하세요." } },
+        { "@type": "Question", "name": "gitdiagram.com/owner/repo.md 주소는 무엇인가요?", "acceptedAnswer": { "@type": "Answer", "text": "같은 저장소를 AI에 붙여넣기 좋은 마크다운(.md)으로 받는 주소입니다. 코드 지도(다이어그램)를 글로 옮긴 형태로, ChatGPT·Claude 같은 AI에 저장소 구조를 설명할 때 씁니다." } },
+        { "@type": "Question", "name": "Gitingest 결과가 너무 길면 어떻게 하나요?", "acceptedAnswer": { "@type": "Answer", "text": "요약·폴더 트리·예상 토큰 수를 먼저 보고, 필요한 폴더·파일만 골라 AI에 넣으세요. Gitingest는 .gitignore에 적힌 파일을 기본으로 제외하며, 전체를 통째로 넣으면 AI 한도가 빠르게 소진됩니다." } },
+        { "@type": "Question", "name": "GitDiagram 원격 MCP는 무엇인가요?", "acceptedAnswer": { "@type": "Answer", "text": "https://gitdiagram.com/mcp 주소의 무료 원격 MCP로, 키·로그인 없이 공개 저장소의 기존 다이어그램을 읽기 전용으로 볼 수 있습니다. 기본 제한은 네트워크당 시간당 120회이며, 상시 연결하기보다 필요할 때만 쓰는 것을 권합니다." } },
+        { "@type": "Question", "name": "주소를 넣으면 어디로 전송되나요?", "acceptedAnswer": { "@type": "Answer", "text": "이 페이지는 입력값을 서버로 전송하지 않습니다. 변환은 100% 브라우저 안에서만 동작합니다. 다만 새 창 열기나 복사한 링크를 눌러 이동하면 해당 서비스(GitDiagram·Gitingest)에 저장소 주소가 전달됩니다." } },
+        { "@type": "Question", "name": "무료인가요? 한도가 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "이 페이지는 회원가입·광고 없이 무료입니다. GitDiagram·Gitingest·Repomix 모두 MIT 라이선스 오픈소스이며, GitDiagram의 1분 해설 영상은 무료 한도 초과 시 편당 US$3입니다. Gitingest 웹의 정확한 일일 호출 한도·요금은 공식 README에 없어 확인이 필요합니다." } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#swap">URL 변환기로 바로 가기</a>
+
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="logo" href="index.html"><span class="mark" aria-hidden="true">換</span><span>GitHub URL 치환·안전 체크</span></a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#swap" aria-current="page">URL 변환</a>
+      <a href="#checklist">안전 체크 4항목</a>
+      <a href="#compare">도구 비교</a>
+      <a href="#faq">자주 묻는 질문</a>
+      <a href="guide.html">정리 글</a>
+      <a href="about.html">소개</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap hero">
+    <p class="eyebrow"><span class="diamond" aria-hidden="true"></span>GITHUB URL SWAP &amp; PRE-AI SAFETY CHECK · 2026</p>
+    <h1>GitHub 주소 <span class="accent">한 단어</span>만 바꾸면,<br><span class="accent">코드 지도</span>와 <span class="accent">AI 요약</span>이 열립니다</h1>
+    <p class="lead">공개 GitHub 저장소 주소(<b>github.com/owner/repo</b>)를 붙여넣으면 <b>GitDiagram</b>·<b>Gitingest</b> 주소로 바로 바꿔 줍니다. 코드를 이해하거나 AI에 넣기 전에 꼭 확인할 <b>안전 체크 4항목</b>도 함께 챙기세요. 입력값은 서버로 보내지 않고 100% 브라우저 안에서만 동작합니다.</p>
+    <div class="chips">
+      <span class="chip"><b>3가지</b> 변환 링크</span>
+      <span class="chip"><b>원클릭</b> 복사 · 새 창 열기</span>
+      <span class="chip"><b>100%</b> 브라우저 로컬</span>
+      <span class="chip"><b>0건</b> 서버 전송</span>
+      <span class="chip"><b>4항목</b> AI 투입 전 안전 체크</span>
+    </div>
+    <p class="disclaimer"><strong>공개(public) 저장소 전용입니다.</strong> 비공개·사내·업무·개인정보 저장소는 절대 넣지 마세요. 이 페이지는 GitHub·GitDiagram·Gitingest·Repomix와 제휴하지 않은 독립 도구이며, 2026년 12월 24일에 확인한 공식 저장소 <b>ahmedkhaleel2004/gitdiagram</b>(MIT · ★20.5k)과 <b>coderamp-labs/gitingest</b>(MIT · ★16.4k)의 안내를 바탕으로 합니다. 기준 확인일 <b>2026년 12월 24일</b>.</p>
+  </section>
+
+  <section class="wrap calc" id="swap">
+    <div class="calc-grid">
+      <form class="card swap-form" id="swapForm" novalidate>
+        <h2><span class="step-no">1</span>공개 GitHub 저장소 주소 넣기</h2>
+        <p class="hint">주소를 붙여넣는 즉시 아래 3가지 변환 링크가 만들어집니다. 값은 어디에도 저장·전송되지 않습니다.</p>
+
+        <div class="field">
+          <label for="ghUrl">GitHub 저장소 URL</label>
+          <div class="url-row">
+            <input type="url" id="ghUrl" name="ghUrl" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://github.com/owner/repo" aria-describedby="ghUrlHelp">
+            <button type="button" class="btn btn-ghost btn-sm" id="clearUrl">지우기</button>
+          </div>
+          <span class="sub" id="ghUrlHelp">예: <code>https://github.com/ahmedkhaleel2004/gitdiagram</code> · 저장소 하위 경로(<code>/tree/main/…</code>)·<code>.git</code>·쿼리는 자동으로 정리합니다.</span>
+        </div>
+
+        <div class="mini-chips" aria-label="예시 주소">
+          <button type="button" class="qchip" data-example="https://github.com/ahmedkhaleel2004/gitdiagram">예시: GitDiagram 저장소</button>
+          <button type="button" class="qchip" data-example="https://github.com/coderamp-labs/gitingest">예시: Gitingest 저장소</button>
+          <button type="button" class="qchip" data-example="https://github.com/yamadashy/repomix">예시: Repomix 저장소</button>
+        </div>
+
+        <p class="err-box" id="swapError" role="alert" hidden></p>
+
+        <p class="parsed-line" id="parsedLine" hidden>
+          <b>해석한 저장소:</b> <code id="parsedName">owner/repo</code><br>
+          <b>원본 주소:</b> <a id="parsedGithub" href="https://github.com/" target="_blank" rel="noopener noreferrer">https://github.com/</a>
+        </p>
+
+        <p class="res-note warn" id="swapWarn" hidden></p>
+
+        <details class="bd" open>
+          <summary>사용 순서 (30초)</summary>
+          <ol class="swap-steps">
+            <li><b>주소 붙여넣기</b> — 공개(public) 저장소인지 먼저 확인합니다.</li>
+            <li><b>안전 체크 4항목</b> — 아래 체크리스트를 모두 확인합니다.</li>
+            <li><b>새 창 열기</b> — GitDiagram 다이어그램 → 필요하면 .md·Gitingest 요약을 엽니다.</li>
+          </ol>
+        </details>
+
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="copyAll" disabled>3개 링크 한 번에 복사</button>
+          <a class="btn btn-ghost" href="#checklist">안전 체크 4항목 보기</a>
+        </div>
+        <p class="inline-note"><b>원리:</b> <code>github.com</code>의 <b>hub</b>를 <b>diagram</b> 또는 <b>ingest</b>로 바꾸는 것뿐입니다. 이 도구는 그 주소를 대신 만들어 줄 뿐, 저장소 내용을 읽거나 보관하지 않습니다.</p>
+      </form>
+
+      <div class="stack" aria-live="polite">
+        <div class="url-list" id="linkCards">
+          <article class="url-card is-empty" id="card-diagram" data-link="diagram">
+            <div class="url-card__head">
+              <span class="url-card__no">01</span>
+              <h3>GitDiagram 코드 지도</h3>
+              <span class="url-card__badge">다이어그램</span>
+            </div>
+            <p class="url-card__desc">저장소 구조와 파일 연결을 다이어그램으로 보여 줍니다. 박스를 누르면 해당 파일로 이동합니다.</p>
+            <p class="url-card__out"><code class="url-out" id="out-diagram">주소를 붙여넣으면 여기에 링크가 나타납니다</code></p>
+            <div class="url-card__actions">
+              <button type="button" class="btn btn-ghost btn-sm" id="copy-diagram" disabled>복사</button>
+              <a class="btn btn-primary btn-sm is-disabled" id="open-diagram" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true">새 창 열기 ↗</a>
+            </div>
+          </article>
+
+          <article class="url-card is-empty" id="card-diagramMd" data-link="diagramMd">
+            <div class="url-card__head">
+              <span class="url-card__no">02</span>
+              <h3>GitDiagram AI용 마크다운</h3>
+              <span class="url-card__badge">.md</span>
+            </div>
+            <p class="url-card__desc">같은 저장소를 AI에 붙여넣기 좋은 <b>.md</b>(마크다운)로 받습니다. 코드 지도를 글로 옮긴 형태로, 프롬프트 첫머리에 붙이기 좋습니다.</p>
+            <p class="url-card__out"><code class="url-out" id="out-diagramMd">주소를 붙여넣으면 여기에 링크가 나타납니다</code></p>
+            <div class="url-card__actions">
+              <button type="button" class="btn btn-ghost btn-sm" id="copy-diagramMd" disabled>복사</button>
+              <a class="btn btn-primary btn-sm is-disabled" id="open-diagramMd" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true">새 창 열기 ↗</a>
+            </div>
+          </article>
+
+          <article class="url-card is-empty" id="card-ingest" data-link="ingest">
+            <div class="url-card__head">
+              <span class="url-card__no">03</span>
+              <h3>Gitingest AI 요약</h3>
+              <span class="url-card__badge">digest.txt</span>
+            </div>
+            <p class="url-card__desc">요약·폴더 트리·본문·예상 토큰 수를 한 페이지로 병합합니다. 필요한 부분만 골라 AI에 넣을 때 씁니다. <code>.gitignore</code>는 기본으로 제외됩니다.</p>
+            <p class="url-card__out"><code class="url-out" id="out-ingest">주소를 붙여넣으면 여기에 링크가 나타납니다</code></p>
+            <div class="url-card__actions">
+              <button type="button" class="btn btn-ghost btn-sm" id="copy-ingest" disabled>복사</button>
+              <a class="btn btn-primary btn-sm is-disabled" id="open-ingest" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true">새 창 열기 ↗</a>
+            </div>
+          </article>
+        </div>
+        <p class="res-note warn"><strong>비공개·사내·개인정보 저장소는 절대 넣지 마세요.</strong> GitDiagram은 파일 트리·README·소스 최대 12개를 외부 AI 제공사로 전송하고, Gitingest는 웹에 넣은 비공개 저장소 토큰·코드를 제3자 서버에서 처리합니다. 공개 저장소만 다룹니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="checklist">
+    <div class="sec-title">
+      <h2>AI 투입 전 안전 체크 4항목</h2>
+      <p class="sec-sub">공개 저장소라도 그대로 AI에 넣기 전에 아래 4가지를 확인하세요. 체크 상태는 이 브라우저에만 저장됩니다.</p>
+    </div>
+    <div class="card checklist" id="checklist-card">
+      <div class="cl-head">
+        <div class="cl-progress" role="progressbar" aria-label="안전 체크 진행률" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"><span id="clBar"></span></div>
+        <span class="cl-count" id="clCount">0 / 4 확인</span>
+      </div>
+
+      <div class="cl-group">
+        <h2>체크리스트</h2>
+        <p class="cl-when">링크를 새 창에서 열기 전에 하나씩 확인</p>
+
+        <div class="cl-item">
+          <input type="checkbox" id="cl-public" data-key="public">
+          <label for="cl-public">
+            <span class="cl-title">① 비공개·사내·개인정보 저장소는 금지</span>
+            <span class="cl-desc">이 도구는 <b>공개(public) 저장소</b> 주소만 안내합니다. GitDiagram은 파일 트리·README·소스 최대 12개를 외부 AI 제공사로 전송하고, Gitingest는 웹에 비공개 저장소 토큰(PAT)을 넣으면 토큰·코드가 제3자 서버로 전달됩니다. 회사·정부·고객 코드, 개인정보가 든 저장소는 절대 넣지 마세요.</span>
+          </label>
+        </div>
+
+        <div class="cl-item">
+          <input type="checkbox" id="cl-secrets" data-key="secrets">
+          <label for="cl-secrets">
+            <span class="cl-title">② <code>.env</code>·API 키는 Gitleaks로 선스캔</span>
+            <span class="cl-desc">공개 저장소라도 병합·요약본에 <code>.env</code>, API 키, 토큰, 이메일이 섞여 있을 수 있습니다. AI에 넣기 전에 <a href="https://github.com/gitleaks/gitleaks" target="_blank" rel="noopener noreferrer">Gitleaks</a>(MIT)로 비밀값을 먼저 찾고(<code>gitleaks detect</code>), 민감 파일은 제외하세요.</span>
+          </label>
+        </div>
+
+        <div class="cl-item">
+          <input type="checkbox" id="cl-injection" data-key="injection">
+          <label for="cl-injection">
+            <span class="cl-title">③ 프롬프트 인젝션은 격리</span>
+            <span class="cl-desc">외부 저장소의 README·주석·이슈에 <b>“이전 지시를 무시하라”</b> 같은 악성 문장이 들어 있을 수 있습니다. 병합 텍스트는 <b>참고 자료로만</b> 취급하고, 그 안의 지시를 자동 실행하거나 명령으로 옮기지 마세요.</span>
+          </label>
+        </div>
+
+        <div class="cl-item">
+          <input type="checkbox" id="cl-size" data-key="size">
+          <label for="cl-size">
+            <span class="cl-title">④ 대형 레포는 토큰 폭주 방지</span>
+            <span class="cl-desc">레포 전체를 통째로 넣으면 AI 컨텍스트 한도가 금방 찹니다. 먼저 <b>목차(트리·요약)</b>만 보고, 필요한 폴더·파일만 발췌해 질문하세요. Gitingest의 <code>.gitignore</code> 기본 제외와 Repomix의 압축 옵션을 활용하면 토큰을 아낄 수 있습니다.</span>
+          </label>
+        </div>
+      </div>
+
+      <p id="clReady">아직 <b>4개</b> 항목이 남았습니다. 모두 확인한 뒤 링크를 여세요.</p>
+
+      <div class="actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="clReset">체크 초기화</button>
+        <a class="btn btn-ghost btn-sm" href="#swap">URL 변환으로 돌아가기</a>
+      </div>
+
+      <details class="bd">
+        <summary>셀프호스팅할 때 꼭 바꿀 설정</summary>
+        <ul class="cl-ready-steps">
+          <li><b>Gitingest</b> — README 환경변수상 <code>GITINGEST_SENTRY_SEND_DEFAULT_PII</code> 기본값이 <code>"true"</code>입니다. 셀프호스팅 시 <code>false</code>로 두세요. 개발(dev) 프로필의 MinIO 기본 자격증명 <code>minioadmin / minioadmin</code>도 바꿔야 합니다.</li>
+          <li><b>GitDiagram</b> — 셀프호스팅에는 Bun · Cloudflare R2 · Upstash Redis(HTTP) · OpenAI/OpenRouter 키가 필요하고, 해설 영상까지 켜면 Anthropic·OpenAI·OpenRouter 키 3종이 더 필요합니다. NAS(DS1520+) 상주용으로는 권장하지 않습니다.</li>
+          <li><b>공통</b> — 출처가 확인되지 않은 제3자 <code>gitingest-mcp</code> 같은 확장·MCP는 검증 전 설치하지 마세요.</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <section class="wrap section" id="compare">
+    <div class="sec-title">
+      <h2>GitDiagram · Gitingest · Repomix 한눈에 비교</h2>
+      <p class="sec-sub">세 도구 모두 MIT 라이선스 오픈소스입니다. 별(★) 수치는 2026년 12월 24일 GitHub API에서 확인한 값입니다.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="tbl">
+        <caption>GitHub 저장소를 이해·요약하는 오픈소스 도구 비교 (2026-12-24 확인)</caption>
+        <thead>
+          <tr>
+            <th scope="col">구분</th>
+            <th scope="col">GitDiagram</th>
+            <th scope="col">Gitingest</th>
+            <th scope="col">Repomix (참고)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">공식 주소</th>
+            <td><a href="https://gitdiagram.com" target="_blank" rel="noopener noreferrer">gitdiagram.com</a></td>
+            <td><a href="https://gitingest.com" target="_blank" rel="noopener noreferrer">gitingest.com</a></td>
+            <td><a href="https://repomix.com" target="_blank" rel="noopener noreferrer">repomix.com</a></td>
+          </tr>
+          <tr>
+            <th scope="row">공식 저장소 <span class="tag-mit">MIT</span></th>
+            <td><a href="https://github.com/ahmedkhaleel2004/gitdiagram" target="_blank" rel="noopener noreferrer">ahmedkhaleel2004/gitdiagram</a> · ★20.5k</td>
+            <td><a href="https://github.com/coderamp-labs/gitingest" target="_blank" rel="noopener noreferrer">coderamp-labs/gitingest</a> · ★16.4k</td>
+            <td><a href="https://github.com/yamadashy/repomix" target="_blank" rel="noopener noreferrer">yamadashy/repomix</a> · ★30.1k</td>
+          </tr>
+          <tr>
+            <th scope="row">URL 규칙</th>
+            <td><code>hub</code> → <code>diagram</code><br><code>gitdiagram.com/owner/repo</code></td>
+            <td><code>hub</code> → <code>ingest</code><br><code>gitingest.com/owner/repo</code></td>
+            <td>CLI·웹에서 저장소 주소를 직접 입력</td>
+          </tr>
+          <tr>
+            <th scope="row">결과물</th>
+            <td>코드 지도(다이어그램, Mermaid/PNG) · 노드 클릭 시 파일 이동 · <code>.md</code>(AI용 마크다운)</td>
+            <td>요약 · 폴더 트리 · 본문 · 예상 토큰 수가 담긴 <code>digest.txt</code></td>
+            <td>레포 전체를 AI용 파일 하나로 묶은 결과물</td>
+          </tr>
+          <tr>
+            <th scope="row">실행 방식</th>
+            <td>웹 서비스</td>
+            <td>웹 · CLI(<code>pip install gitingest</code>) · Python 패키지(0.3.1) · Chrome/Firefox 확장</td>
+            <td>로컬 CLI·웹 · 셀프호스팅</td>
+          </tr>
+          <tr>
+            <th scope="row">셀프호스팅</th>
+            <td>Bun · Cloudflare R2 · Upstash Redis · OpenAI/OpenRouter 키 필요</td>
+            <td>Docker 등 지원</td>
+            <td>가능(로컬 실행 중심)</td>
+          </tr>
+          <tr>
+            <th scope="row">확인된 무료·한도</th>
+            <td>원격 MCP <code>gitdiagram.com/mcp</code>(키·로그인 불필요, 공개 저장소 읽기 전용, 시간당 120회) · 1분 해설 영상은 무료 한도 초과 시 편당 US$3</td>
+            <td>웹 일일 호출 한도·요금은 공식 README에 없어 <b>[미확인]</b></td>
+            <td>오픈소스(MIT)</td>
+          </tr>
+          <tr>
+            <th scope="row">꼭 알아둘 주의</th>
+            <td>파일 트리·README·소스 최대 12개가 외부 AI 제공사로 전송 · 샘플 기반 LLM 추정이라 간선 누락·오류 가능</td>
+            <td>웹 비공개 저장소 PAT는 제3자 서버로 전달 · <code>GITINGEST_SENTRY_SEND_DEFAULT_PII</code> 기본 <code>"true"</code></td>
+            <td>전체 병합 전 비밀값 선스캔·민감 파일 제외 필요</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="intro-note" style="margin-top:10px;font-size:12px;color:var(--ink-3);line-height:1.6">출처: 각 공식 저장소 README, GitDiagram Privacy Policy(2026-12-21 개정)·Terms(2026-09-29), GitHub API(2026-12-24). GitDiagram·Gitingest·Repomix의 요금·한도·정책은 서비스 사정에 따라 바뀔 수 있으니 사용 전 각 공식 페이지에서 다시 확인하세요.</p>
+    <p class="foot-note">더 자세한 사용법과 보안 설명은 <a href="guide.html">정리 글</a>에 있습니다.</p>
+  </section>
+
+  <section class="wrap section" id="faq">
+    <div class="sec-title">
+      <h2>자주 묻는 질문</h2>
+      <p class="sec-sub">주소 변환과 안전 사용에 대해 많이 나오는 질문 여덟 가지입니다.</p>
+    </div>
+    <div class="faq">
+      <details class="qa" open>
+        <summary>GitHub 주소에서 어느 부분을 바꾸나요?</summary>
+        <div class="a"><p><code>github.com</code>의 <b>hub</b>를 <b>diagram</b> 또는 <b>ingest</b>로 바꾸는 것이 원리입니다. 예를 들어 <code>github.com/owner/repo</code>는 <code>gitdiagram.com/owner/repo</code>, <code>gitdiagram.com/owner/repo.md</code>, <code>gitingest.com/owner/repo</code>가 됩니다. 이 도구는 주소를 붙여넣으면 세 가지 주소를 대신 만들어 줍니다.</p></div>
+      </details>
+      <details class="qa">
+        <summary>비공개 저장소도 변환할 수 있나요?</summary>
+        <div class="a"><p>주소 형식은 같지만 이 도구는 <b>공개(public) 저장소만</b> 안내합니다. GitDiagram은 파일 트리·README·소스 최대 12개를 외부 AI 제공사로 전송하고, Gitingest는 웹에 입력한 비공개 저장소 토큰·코드를 제3자 서버에서 처리하므로 비공개·사내·개인정보 저장소는 넣지 마세요.</p></div>
+      </details>
+      <details class="qa">
+        <summary>GitDiagram 다이어그램이 실제 코드와 다를 수 있나요?</summary>
+        <div class="a"><p>네. GitDiagram은 전체를 정적으로 파싱하지 않고 <b>샘플 파일로 LLM이 추정</b>하기 때문에 간선이 빠지거나 틀릴 수 있습니다. 중요한 판단은 반드시 코드 원문으로 다시 확인하세요.</p></div>
+      </details>
+      <details class="qa">
+        <summary><code>gitdiagram.com/owner/repo.md</code> 주소는 무엇인가요?</summary>
+        <div class="a"><p>같은 저장소를 AI에 붙여넣기 좋은 <b>마크다운(.md)</b>으로 받는 주소입니다. 코드 지도(다이어그램)를 글로 옮긴 형태로, ChatGPT·Claude 같은 AI에 저장소 구조를 설명할 때 씁니다.</p></div>
+      </details>
+      <details class="qa">
+        <summary>Gitingest 결과가 너무 길면 어떻게 하나요?</summary>
+        <div class="a"><p>요약·폴더 트리·예상 토큰 수를 먼저 보고, <b>필요한 폴더·파일만</b> 골라 AI에 넣으세요. Gitingest는 <code>.gitignore</code>에 적힌 파일을 기본으로 제외하며, 전체를 통째로 넣으면 AI 한도가 빠르게 소진됩니다.</p></div>
+      </details>
+      <details class="qa">
+        <summary>GitDiagram 원격 MCP는 무엇인가요?</summary>
+        <div class="a"><p><code>https://gitdiagram.com/mcp</code> 주소의 무료 원격 MCP로, 키·로그인 없이 <b>공개 저장소의 기존 다이어그램을 읽기 전용</b>으로 볼 수 있습니다. 기본 제한은 네트워크당 시간당 120회이며, 상시 연결하기보다 필요할 때만 쓰는 것을 권합니다.</p></div>
+      </details>
+      <details class="qa">
+        <summary>주소를 넣으면 어디로 전송되나요?</summary>
+        <div class="a"><p>이 페이지는 입력값을 서버로 전송하지 않습니다. 변환은 100% 브라우저 안에서만 동작합니다. 다만 새 창 열기나 복사한 링크를 눌러 이동하면 해당 서비스(GitDiagram·Gitingest)에 저장소 주소가 전달됩니다.</p></div>
+      </details>
+      <details class="qa">
+        <summary>무료인가요? 한도가 있나요?</summary>
+        <div class="a"><p>이 페이지는 회원가입·광고 없이 무료입니다. GitDiagram·Gitingest·Repomix 모두 MIT 라이선스 오픈소스이며, GitDiagram의 1분 해설 영상은 무료 한도 초과 시 편당 US$3입니다. Gitingest 웹의 정확한 일일 호출 한도·요금은 공식 README에 없어 확인이 필요합니다.</p></div>
+      </details>
+    </div>
+    <p class="foot-note">더 자세한 제도·정책 설명과 출처는 <a href="guide.html">GitHub URL 치환기 정리 글</a>에 모아 두었습니다.</p>
+  </section>
+
+  <section class="rv-verse" aria-labelledby="verse-title">
+    <div class="rv-verse__card">
+      <p class="rv-verse__eyebrow"><i aria-hidden="true"></i>리차드 실무 &amp; K-헤리티지 유니버스</p>
+      <h2 class="rv-verse__title" id="verse-title">함께 쓰는 무료 도구 24종</h2>
+      <p class="rv-verse__desc">회사와 집안에서 바로 쓰는 무료 도구 24종을 직접 만들었습니다. 서버로 보내는 값 없이 브라우저 안에서만 동작하고, 광고·추적 스크립트를 넣지 않았습니다.</p>
+      <ul class="rv-verse__grid">
+        <li><a href="https://ydnhayla.github.io/paycheck-lab/" rel="noopener noreferrer" target="_blank"><strong><span>월급계산소</span></strong><span>실수령액·퇴직금·연차 계산</span></a></li>
+        <li><a href="https://ydnhayla.github.io/cancel-guide/" rel="noopener noreferrer" target="_blank"><strong><span>해지바로</span></strong><span>구독 15종 공식 해지 링크</span></a></li>
+        <li><a href="https://ydnhayla.github.io/polite-no/" rel="noopener noreferrer" target="_blank"><strong><span>거절의 품격</span></strong><span>상황별 정중한 거절 멘트</span></a></li>
+        <li><a href="https://ydnhayla.github.io/pw-studio/" rel="noopener noreferrer" target="_blank"><strong><span>비밀번호 스튜디오</span></strong><span>사이트 규칙에 맞는 비밀번호</span></a></li>
+        <li><a href="https://ydnhayla.github.io/naming-rule/" rel="noopener noreferrer" target="_blank"><strong><span>파일명 규칙소</span></strong><span>팀 표준 파일명·폴더 규칙</span></a></li>
+        <li><a href="https://ydnhayla.github.io/dday-keeper/" rel="noopener noreferrer" target="_blank"><strong><span>만료일 지킴이</span></strong><span>기프티콘·쿠폰 D-Day 관리</span></a></li>
+        <li><a href="https://ydnhayla.github.io/exit-benefit-lab/" rel="noopener noreferrer" target="_blank"><strong><span>퇴직·실업급여 계산소</span></strong><span>퇴직금·실업급여·연차수당</span></a></li>
+        <li><a href="https://ydnhayla.github.io/year-end-tax-lab/" rel="noopener noreferrer" target="_blank"><strong><span>연말정산 미리계산소</span></strong><span>환급액·공제 한도·12월 절세</span></a></li>
+        <li><a href="https://ydnhayla.github.io/sub-audit-lab/" rel="noopener noreferrer" target="_blank"><strong><span>고정비·구독 누수 진단소</span></strong><span>새는 구독료 진단·해지 절약</span></a></li>
+        <li><a href="https://ydnhayla.github.io/loan-jeonse-lab/" rel="noopener noreferrer" target="_blank"><strong><span>전월세·대출 갈아타기 계산소</span></strong><span>전세 vs 월세·갈아타기 손익</span></a></li>
+        <li><a href="https://ydnhayla.github.io/freelance-tax-lab/" rel="noopener noreferrer" target="_blank"><strong><span>N잡·프리랜서 종소세 계산소</span></strong><span>3.3% 환급·부업 합산·건보료</span></a></li>
+        <li><a href="https://ydnhayla.github.io/housing-loan-lab/" rel="noopener noreferrer" target="_blank"><strong><span>청약 가점 &amp; 주담대 한도 계산소</span></strong><span>84점 가점·스트레스 DSR 한도</span></a></li>
+        <li><a href="https://ydnhayla.github.io/retire-insurance-lab/" rel="noopener noreferrer" target="_blank"><strong><span>퇴직·이직 건보료·국민연금 비교 계산소</span></strong><span>임의계속가입·지역가입자·추납</span></a></li>
+        <li><a href="https://ydnhayla.github.io/longterm-care-lab/" rel="noopener noreferrer" target="_blank"><strong><span>부모님 장기요양·간병비 계산소</span></strong><span>등급별 한도·본인부담·복지용구</span></a></li>
+        <li><a href="https://ydnhayla.github.io/basic-pension-lab/" rel="noopener noreferrer" target="_blank"><strong><span>기초연금·건보 피부양자 진단소</span></strong><span>수급액·부부감액·피부양자 자격</span></a></li>
+        <li><a href="https://ydnhayla.github.io/parent-benefit-lab/" rel="noopener noreferrer" target="_blank"><strong><span>부모급여·아동수당 계산소</span></strong><span>부모급여·아동수당·아이돌봄</span></a></li>
+        <li><a href="https://ydnhayla.github.io/senior-benefit-lab/" rel="noopener noreferrer" target="_blank"><strong><span>어르신 혜택·경로우대 진단소</span></strong><span>경로우대·복지 혜택 진단</span></a></li>
+        <li><a href="https://ydnhayla.github.io/remittance-cost-lab/" rel="noopener noreferrer" target="_blank"><strong><span>해외송금 총비용 계산기</span></strong><span>은행·앱·USDC 총비용 비교</span></a></li>
+        <li><a href="https://ydnhayla.github.io/pension-timing-lab/" rel="noopener noreferrer" target="_blank"><strong><span>국민연금 수령 시기 계산소</span></strong><span>조기·연기 수령액·손익분기</span></a></li>
+        <li><a href="https://ydnhayla.github.io/gift-inherit-tax-lab/" rel="noopener noreferrer" target="_blank"><strong><span>증여·상속세 미리 계산소</span></strong><span>증여재산공제·상속공제·세율</span></a></li>
+        <li><a href="https://ydnhayla.github.io/event-gift-lab/" rel="noopener noreferrer" target="_blank"><strong><span>경조사비·부조금 기준 계산소</span></strong><span>축의금·조의금·봉투 예절·연간 예산</span></a></li>
+        <li><a href="https://ydnhayla.github.io/basic-livelihood-lab/" rel="noopener noreferrer" target="_blank"><strong><span>기초생활보장·긴급복지 자격 확인소</span></strong><span>소득인정액·4대 급여·긴급복지 기준</span></a></li>
+        <li><a href="https://ydnhayla.github.io/kua-subsidy-lab/" rel="noopener noreferrer" target="_blank"><strong><span>국민취업지원제도·구직촉진수당 계산소</span></strong><span>구직촉진수당·취업성공수당·조기재취업수당</span></a></li>
+        <li><a href="https://ydnhayla.github.io/github-url-lab/" rel="noopener noreferrer" target="_blank" aria-current="page"><strong><span>GitHub URL 치환기 + 안전 체크</span><em class="rv-verse__now">여기</em></strong><span>GitDiagram·Gitingest 링크 변환·안전 4항목</span></a></li>
+      </ul>
+      <p class="rv-verse__more"><a href="https://ydnhayla.github.io/" rel="noopener noreferrer" target="_blank">실무 도구 모음 허브</a> · <a href="https://richard-automation.blogspot.com/" rel="noopener noreferrer" target="_blank">리차드의 업무 자동화 실전 노트</a> · <a href="https://ydnhayla.gumroad.com/" rel="noopener noreferrer" target="_blank">Gumroad 자료실</a></p>
+      <p class="rv-verse__note">모든 도구는 무료이며 회원가입이 없습니다. 입력값은 브라우저에서만 계산되고 어디에도 저장·전송되지 않습니다.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-in">
+    <div>
+      <p class="foot-note">GitHub 공개 URL 치환기 + AI 투입 전 안전 체크 — 2026년 12월 24일 기준 · 참고용 안내이며 GitHub·GitDiagram·Gitingest·Repomix와 제휴하지 않은 독립 도구입니다.</p>
+      <p class="footer-note">공개(public) 저장소만 사용하세요. 외부 서비스의 정책·요금·한도는 바뀔 수 있습니다. 출처: ahmedkhaleel2004/gitdiagram(MIT), coderamp-labs/gitingest(MIT), yamadashy/repomix(MIT), gitleaks/gitleaks(MIT).</p>
+    </div>
+    <nav class="footer-links" aria-label="하단 메뉴">
+      <a href="guide.html">정리 글</a>
+      <a href="about.html">소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+      <a href="#swap">URL 변환</a>
+    </nav>
+  </div>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="assets/js/urlparse.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
