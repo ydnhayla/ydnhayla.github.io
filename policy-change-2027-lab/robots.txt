@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ydnhayla.github.io/policy-change-2027-lab/sitemap.xml
