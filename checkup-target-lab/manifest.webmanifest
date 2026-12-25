@@ -1,0 +1,17 @@
+{
+  "name": "2027 국가건강검진 대상 확인소",
+  "short_name": "국가건강검진 확인",
+  "description": "2027년 국가건강검진·6대 암검진 대상과 나이별 추가 검사를 출생연도·가입 유형으로 확인하는 무료 참고 도구",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/checkup-target-lab/",
+  "scope": "/checkup-target-lab/",
+  "display": "standalone",
+  "background_color": "#f7f1e3",
+  "theme_color": "#2f5d50",
+  "icons": [
+    { "src": "assets/img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
