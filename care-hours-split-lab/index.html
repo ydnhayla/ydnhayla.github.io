@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>가족돌봄 시간·분담 계산기 | 생활 웹도구 29호</title>
+<meta name="description" content="한 달의 생활 돌봄 업무 횟수와 시간을 입력해 총 돌봄시간, 가족별 분담률, 설정한 가용시간과의 차이를 계산합니다.">
+<style>
+:root{--ink:#1c2637;--muted:#566477;--line:#d9dfE7;--paper:#fff;--canvas:#f3f1e9;--accent:#2d625b;--accent-dark:#1f4e49;--accent-soft:#e8f2ef;--gold:#a86d21;--gold-soft:#fff4df;--red:#7a3027;--red-soft:#fff0ec;--green:#226044;--green-soft:#eaf5ed;--radius:18px;--shadow:0 8px 26px #222e3c0b}
+*{box-sizing:border-box}html{font-size:16px;scroll-behavior:smooth}body{margin:0;background:var(--canvas);color:var(--ink);font:1rem/1.65 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}body.large{font-size:1.14rem}button,input,select{font:inherit}button{cursor:pointer}a{color:#155c8a}.skip{position:absolute;left:-9999px;top:0;padding:9px 14px;background:#111;color:#fff;z-index:5}.skip:focus{left:12px;top:12px}.wrap{max-width:1060px;margin:0 auto;padding:12px 18px 56px}.bar{position:sticky;top:0;z-index:4;background:#f3f1e9ee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}.bar-inner{max-width:1060px;margin:auto;padding:10px 18px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.brand{font-weight:900;text-decoration:none;color:var(--ink);display:flex;gap:10px;align-items:center}.mark{width:38px;height:38px;border-radius:12px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:950}.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.btn{border:1px solid var(--line);border-radius:11px;padding:9px 13px;font-weight:800;background:#fff;color:var(--ink)}.btn:hover{background:#f5f8fa}.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}.btn.primary:hover{background:var(--accent-dark)}.btn.small{padding:7px 10px;font-size:.9rem}.hero,.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.hero{padding:26px;margin:18px 0 20px;border-top:5px solid var(--accent)}.eyebrow{font-size:.88rem;color:var(--accent-dark);font-weight:900}.hero h1{margin:.2rem 0 .6rem;font-size:clamp(1.65rem,4.3vw,2.35rem);line-height:1.23;letter-spacing:-.02em}.hero p{margin:.45rem 0;color:var(--muted);max-width:75ch}.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}.tag{border:1px solid #c8ddd7;border-radius:999px;background:var(--accent-soft);padding:4px 10px;color:var(--accent-dark);font-size:.85rem;font-weight:800}.card{padding:22px;margin:18px 0}.card-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:15px}.card h2{font-size:1.3rem;line-height:1.35;margin:0}.hint{color:var(--muted);font-size:.91rem;margin:.35rem 0}.callout{border:1px solid #d4ddd9;background:#f2f7f5;border-radius:13px;padding:13px 15px;margin:12px 0;color:#34483f}.warning{border-color:#ead29f;background:var(--gold-soft);color:#594320}.task-grid{display:grid;gap:12px}.task{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff}.task-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px}.task-title{font-weight:900;font-size:1.03rem}.task-number{font-size:.83rem;color:var(--muted);font-weight:800}.fields{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-weight:800;font-size:.91rem}.field input,.field select{width:100%;border:1.5px solid #aab5c2;border-radius:10px;padding:9px 10px;background:#fbfcfd;color:var(--ink);min-height:46px}.field input:focus,.field select:focus{outline:3px solid #2d625b38;border-color:var(--accent)}.unit{font-size:.8rem;color:var(--muted)}.member-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.member{border:1px solid var(--line);border-radius:13px;padding:13px;background:#fcfdfd}.member h3{margin:0 0 8px;font-size:1.04rem}.member label{font-weight:800;font-size:.9rem;display:block;margin-bottom:5px}.member input{width:100%;border:1.5px solid #aab5c2;border-radius:10px;padding:10px;background:white;min-height:46px}.member small{display:block;color:var(--muted);margin-top:5px}.results-top{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.metric{background:#f6f8f8;border:1px solid var(--line);border-radius:13px;padding:13px}.metric-label{color:var(--muted);font-weight:800;font-size:.88rem}.metric-value{font-size:1.35rem;font-weight:950;margin-top:2px}.member-results{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:14px}.result-member{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff}.result-member h3{margin:0 0 5px}.big{font-size:1.2rem;font-weight:950}.share-label{font-size:.89rem;color:var(--muted);font-weight:700}.track{height:12px;background:#e7ecef;border-radius:999px;overflow:hidden;margin:8px 0}.fill{height:100%;width:0;background:var(--accent);border-radius:999px;transition:width .15s ease}.capacity{font-size:.9rem;margin-top:8px}.capacity.over{color:var(--red);font-weight:800}.capacity.ok{color:var(--green);font-weight:800}.task-results{margin-top:18px}.table-scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.93rem;margin-top:8px}th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}th{background:#f0f4f4}.status{min-height:1.4em;color:var(--accent-dark);font-weight:800;font-size:.9rem;margin-top:8px}.formula{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.formula div{border:1px dashed #b8c4c9;border-radius:11px;padding:11px;background:#fbfcfc}.formula strong{display:block}.bottom-note{font-size:.9rem;color:var(--muted)}.no-results{color:var(--muted);margin:.6rem 0}.print-title{display:none}.footer{text-align:center;color:var(--muted);font-size:.85rem;padding:12px 4px}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:720px){.fields{grid-template-columns:1fr 1fr}.member-grid,.member-results{grid-template-columns:1fr}.results-top{grid-template-columns:1fr}.formula{grid-template-columns:1fr}.hero{padding:20px}.card{padding:17px}.wrap{padding-left:10px;padding-right:10px}}
+@media(max-width:420px){.fields{grid-template-columns:1fr}.bar-inner{padding-left:10px;padding-right:10px}.toolbar .btn{padding:8px 10px;font-size:.86rem}}
+@media print{body{background:#fff;font-size:12pt}.bar,.hero,.entry,.privacy-callout,.footer,.screen-only{display:none!important}.wrap{width:100%;max-width:none;padding:0}.card{box-shadow:none;border:0;padding:0;margin:0 0 12px}.print-title{display:block}.results-top{grid-template-columns:repeat(3,1fr)}.member-results{grid-template-columns:repeat(3,1fr)}.task-results{display:block}table{font-size:10pt}th,td{padding:6px}.result-member{break-inside:avoid}}
+</style>
+</head>
+<body>
+<a class="skip" href="#task-entry">입력 화면으로 건너뛰기</a>
+<header class="bar screen-only"><div class="bar-inner">
+  <a class="brand" href="#top"><span class="mark" aria-hidden="true">29</span><span>가족돌봄 시간·분담 계산기</span></a>
+  <div class="toolbar" aria-label="화면 도구">
+    <button class="btn small" type="button" id="largeText" aria-pressed="false">큰 글씨 켜기</button>
+    <button class="btn small" type="button" id="fillExample">예시 입력</button>
+    <button class="btn small" type="button" id="clearAll">모두 지우기</button>
+    <button class="btn small primary" type="button" id="printPage">결과 인쇄</button>
+  </div>
+</div></header>
+<main class="wrap" id="top">
+<section class="hero">
+  <div class="eyebrow">시니어·생활 웹도구 29호</div>
+  <h1>한 달의 돌봄 시간,<br>가족끼리 어떻게 나뉘는지 계산해 보세요</h1>
+  <p>한 달 동안 반복되는 생활 업무의 횟수와 한 번에 걸리는 시간을 입력하면 총 시간, A·B·C 역할별 분담률, 미리 적은 가용시간과의 차이를 보여줍니다. 입력한 값으로 산술 계산만 하며, 분담이나 돌봄 방법을 평가하지 않습니다.</p>
+  <div class="tags"><span class="tag">월 횟수 × 소요 분 계산</span><span class="tag">가족별 시간·비율</span><span class="tag">큰 글씨·인쇄</span></div>
+</section>
+
+<section class="card entry" id="task-entry" aria-labelledby="entry-title">
+  <div class="card-head"><div><h2 id="entry-title">1. 한 달 동안 하는 일 입력</h2><p class="hint">실제 한 달 기준 횟수와 한 번당 평균 시간을 입력하세요. 입력 칸은 비워 두어도 계산할 수 있습니다.</p></div></div>
+  <div class="callout warning"><strong>이름·연락처·주소·의료 정보는 입력하지 마세요.</strong> 업무 종류는 기본 항목만 사용하고, 개인을 식별할 수 있는 메모는 받지 않습니다.</div>
+  <div class="task-grid" id="tasks">
+    <article class="task" data-task="checkin">
+      <div class="task-top"><div class="task-title">안부 연락·생활 확인</div><span class="task-number">업무 1</span></div>
+      <div class="fields">
+        <div class="field"><label for="checkin-count">월 횟수</label><input id="checkin-count" class="count" type="number" min="0" max="999" step="1" value="0" inputmode="numeric"><span class="unit">회 / 월</span></div>
+        <div class="field"><label for="checkin-minutes">한 번에 걸리는 시간</label><input id="checkin-minutes" class="minutes" type="number" min="0" max="1440" step="1" value="0" inputmode="numeric"><span class="unit">분 / 회</span></div>
+        <div class="field"><label for="checkin-owner">주 담당 역할</label><select id="checkin-owner" class="owner"><option value="A">A 역할</option><option value="B">B 역할</option><option value="C">C 역할</option></select><span class="unit">실명 대신 역할로 표시</span></div>
+      </div>
+    </article>
+    <article class="task" data-task="meals">
+      <div class="task-top"><div class="task-title">식사·생활 준비</div><span class="task-number">업무 2</span></div>
+      <div class="fields">
+        <div class="field"><label for="meals-count">월 횟수</label><input id="meals-count" class="count" type="number" min="0" max="999" step="1" value="0" inputmode="numeric"><span class="unit">회 / 월</span></div>
+        <div class="field"><label for="meals-minutes">한 번에 걸리는 시간</label><input id="meals-minutes" class="minutes" type="number" min="0" max="1440" step="1" value="0" inputmode="numeric"><span class="unit">분 / 회</span></div>
+        <div class="field"><label for="meals-owner">주 담당 역할</label><select id="meals-owner" class="owner"><option value="A">A 역할</option><option value="B">B 역할</option><option value="C">C 역할</option></select><span class="unit">실명 대신 역할로 표시</span></div>
+      </div>
+    </article>
+    <article class="task" data-task="errands">
+      <div class="task-top"><div class="task-title">장보기·생활 물품 챙기기</div><span class="task-number">업무 3</span></div>
+      <div class="fields">
+        <div class="field"><label for="errands-count">월 횟수</label><input id="errands-count" class="count" type="number" min="0" max="999" step="1" value="0" inputmode="numeric"><span class="unit">회 / 월</span></div>
+        <div class="field"><label for="errands-minutes">한 번에 걸리는 시간</label><input id="errands-minutes" class="minutes" type="number" min="0" max="1440" step="1" value="0" inputmode="numeric"><span class="unit">분 / 회</span></div>
+        <div class="field"><label for="errands-owner">주 담당 역할</label><select id="errands-owner" class="owner"><option value="A">A 역할</option><option value="B">B 역할</option><option value="C">C 역할</option></select><span class="unit">실명 대신 역할로 표시</span></div>
+      </div>
+    </article>
+    <article class="task" data-task="outing">
+      <div class="task-top"><div class="task-title">외출·이동 동행</div><span class="task-number">업무 4</span></div>
+      <div class="fields">
+        <div class="field"><label for="outing-count">월 횟수</label><input id="outing-count" class="count" type="number" min="0" max="999" step="1" value="0" inputmode="numeric"><span class="unit">회 / 월</span></div>
+        <div class="field"><label for="outing-minutes">한 번에 걸리는 시간</label><input id="outing-minutes" class="minutes" type="number" min="0" max="1440" step="1" value="0" inputmode="numeric"><span class="unit">분 / 회</span></div>
+        <div class="field"><label for="outing-owner">주 담당 역할</label><select id="outing-owner" class="owner"><option value="A">A 역할</option><option value="B">B 역할</option><option value="C">C 역할</option></select><span class="unit">실명 대신 역할로 표시</span></div>
+      </div>
+    </article>
+    <article class="task" data-task="admin">
+      <div class="task-top"><div class="task-title">일정·서류·생활 정리</div><span class="task-number">업무 5</span></div>
+      <div class="fields">
+        <div class="field"><label for="admin-count">월 횟수</label><input id="admin-count" class="count" type="number" min="0" max="999" step="1" value="0" inputmode="numeric"><span class="unit">회 / 월</span></div>
+        <div class="field"><label for="admin-minutes">한 번에 걸리는 시간</label><input id="admin-minutes" class="minutes" type="number" min="0" max="1440" step="1" value="0" inputmode="numeric"><span class="unit">분 / 회</span></div>
+        <div class="field"><label for="admin-owner">주 담당 역할</label><select id="admin-owner" class="owner"><option value="A">A 역할</option><option value="B">B 역할</option><option value="C">C 역할</option></select><span class="unit">실명 대신 역할로 표시</span></div>
+      </div>
+    </article>
+  </div>
+  <p class="status" id="inputStatus" role="status" aria-live="polite"></p>
+</section>
+
+<section class="card entry" aria-labelledby="capacity-title">
+  <div class="card-head"><div><h2 id="capacity-title">2. 역할별 월 가용시간 (선택)</h2><p class="hint">시간을 입력하면 배정된 돌봄 시간과 비교합니다. 비워 두면 비교하지 않습니다.</p></div></div>
+  <div class="member-grid">
+    <div class="member"><h3>A 역할</h3><label for="cap-A">한 달에 낼 수 있는 시간</label><input id="cap-A" class="capacity-input" type="number" min="0" max="1000" step="0.5" placeholder="선택 입력" inputmode="decimal"><small>시간 / 월 · 값은 화면 안에서만 사용</small></div>
+    <div class="member"><h3>B 역할</h3><label for="cap-B">한 달에 낼 수 있는 시간</label><input id="cap-B" class="capacity-input" type="number" min="0" max="1000" step="0.5" placeholder="선택 입력" inputmode="decimal"><small>시간 / 월 · 값은 화면 안에서만 사용</small></div>
+    <div class="member"><h3>C 역할</h3><label for="cap-C">한 달에 낼 수 있는 시간</label><input id="cap-C" class="capacity-input" type="number" min="0" max="1000" step="0.5" placeholder="선택 입력" inputmode="decimal"><small>시간 / 월 · 값은 화면 안에서만 사용</small></div>
+  </div>
+</section>
+
+<section class="card" id="results" aria-labelledby="result-title" aria-live="polite">
+  <div class="print-title"><h1>가족돌봄 시간·분담 계산 결과</h1><p>역할 A/B/C의 월 시간 계산 요약</p></div>
+  <div class="card-head"><div><h2 id="result-title">3. 계산 결과</h2><p class="hint">입력값이 바뀌면 결과가 바로 갱신됩니다.</p></div></div>
+  <div class="results-top">
+    <div class="metric"><div class="metric-label">월간 총 돌봄시간</div><div class="metric-value" id="totalTime">0시간 0분</div></div>
+    <div class="metric"><div class="metric-label">월간 총 업무 횟수</div><div class="metric-value" id="totalCount">0회</div></div>
+    <div class="metric"><div class="metric-label">주간 평균 환산</div><div class="metric-value" id="weeklyTime">0시간 0분</div></div>
+  </div>
+  <div class="member-results" id="memberResults"></div>
+  <div class="task-results">
+    <h3>업무별 계산</h3>
+    <div class="table-scroll"><table>
+      <thead><tr><th>업무</th><th>월 횟수</th><th>한 번 시간</th><th>월 합계</th><th>담당</th></tr></thead>
+      <tbody id="taskRows"></tbody>
+    </table></div>
+  </div>
+  <p class="bottom-note">주간 평균은 월 합계 × 12 ÷ 52로 환산한 참고값입니다. 월별 일정 차이는 반영하지 않습니다.</p>
+</section>
+
+<section class="card screen-only" aria-labelledby="formula-title">
+  <div class="card-head"><div><h2 id="formula-title">계산식과 사용 범위</h2><p class="hint">입력한 수치만 사용하며 자격·의료·돌봄 필요도를 판단하지 않습니다.</p></div></div>
+  <div class="formula">
+    <div><strong>업무별 월 시간</strong>월 횟수 × 한 번 소요 분 ÷ 60</div>
+    <div><strong>역할별 분담률</strong>해당 역할의 월 시간 ÷ 전체 월 시간 × 100</div>
+    <div><strong>가용시간 차이</strong>입력한 월 가용시간 − 배정된 월 시간</div>
+    <div><strong>주간 평균</strong>월간 총 시간 × 12 ÷ 52</div>
+  </div>
+</section>
+
+<section class="callout privacy-callout">
+  <strong>개인정보 안내:</strong> 계산기 자체는 입력값을 서버로 전송하거나 브라우저 저장소에 저장하지 않습니다. 이름, 연락처, 주소, 계정 정보는 입력받지 않습니다. 파일이 호스팅되는 사이트는 계산과 별도로 접속 기록을 처리할 수 있습니다. 공용 기기에서는 화면을 닫으면 입력값이 사라집니다.
+</section>
+<footer class="footer">생활·가족 일정의 산술 참고 도구 · 개별 상황 판단이나 공식 자격 확인을 대신하지 않습니다.</footer>
+</main>
+<script>
+(function(){
+  'use strict';
+  const roleNames = ['A','B','C'];
+  const membersEl = document.getElementById('memberResults');
+  const rowsEl = document.getElementById('taskRows');
+  const statusEl = document.getElementById('inputStatus');
+  const taskTitles = {
+    checkin: '안부 연락·생활 확인',
+    meals: '식사·생활 준비',
+    errands: '장보기·생활 물품 챙기기',
+    outing: '외출·이동 동행',
+    admin: '일정·서류·생활 정리'
+  };
+  function numValue(input, max, allowDecimal){
+    const raw = input.value.trim();
+    if(raw === '') return 0;
+    const n = Number(raw);
+    if(!Number.isFinite(n)) return 0;
+    const rounded = allowDecimal ? Math.round(n * 2) / 2 : Math.floor(n);
+    return Math.min(max, Math.max(0, rounded));
+  }
+  function formatHM(totalMinutes){
+    const m = Math.max(0, Math.round(totalMinutes));
+    const h = Math.floor(m / 60);
+    const rest = m % 60;
+    return h + '시간 ' + rest + '분';
+  }
+  function formatHours(totalMinutes){
+    return (totalMinutes / 60).toLocaleString('ko-KR', {minimumFractionDigits: 1, maximumFractionDigits: 1}) + '시간';
+  }
+  function render(){
+    let totalMinutes = 0;
+    let totalCount = 0;
+    const byRole = {A:0, B:0, C:0};
+    const taskData = [];
+    const outOfRange = [];
+    document.querySelectorAll('.task[data-task]').forEach(function(card){
+      const countInput = card.querySelector('.count');
+      const minutesInput = card.querySelector('.minutes');
+      const countRaw = countInput.value.trim();
+      const minutesRaw = minutesInput.value.trim();
+      const count = numValue(countInput, 999, false);
+      const eachMinutes = numValue(minutesInput, 1440, false);
+      if(countRaw && Number(countRaw) > 999) outOfRange.push('월 횟수는 최대 999회');
+      if(minutesRaw && Number(minutesRaw) > 1440) outOfRange.push('한 번 시간은 최대 1,440분');
+      const minutes = count * eachMinutes;
+      const owner = card.querySelector('.owner').value;
+      totalMinutes += minutes;
+      totalCount += count;
+      byRole[owner] += minutes;
+      taskData.push({name:taskTitles[card.dataset.task], count:count, each:eachMinutes, total:minutes, owner:owner});
+    });
+    document.getElementById('totalTime').textContent = formatHM(totalMinutes);
+    document.getElementById('totalCount').textContent = totalCount.toLocaleString('ko-KR') + '회';
+    document.getElementById('weeklyTime').textContent = formatHM(totalMinutes * 12 / 52);
+    membersEl.innerHTML = '';
+    roleNames.forEach(function(role){
+      const share = totalMinutes > 0 ? byRole[role] / totalMinutes * 100 : 0;
+      const capacityInput = document.getElementById('cap-' + role);
+      const capRaw = capacityInput.value.trim();
+      const capacity = capRaw === '' ? null : numValue(capacityInput, 1000, true) * 60;
+      if(capRaw && Number(capRaw) > 1000) outOfRange.push('가용시간은 최대 1,000시간');
+      let capacityText = '가용시간을 입력하지 않아 비교하지 않음';
+      let capacityClass = 'capacity';
+      if(capacity !== null){
+        const gap = capacity - byRole[role];
+        capacityText = gap < 0
+          ? '설정한 가용시간보다 ' + formatHM(Math.abs(gap)) + ' 많음'
+          : '설정한 가용시간보다 ' + formatHM(gap) + ' 적음';
+        capacityClass += gap < 0 ? ' over' : ' ok';
+      }
+      const article = document.createElement('article');
+      article.className = 'result-member';
+      article.innerHTML = '<h3>' + role + ' 역할</h3>' +
+        '<div class="big">' + formatHM(byRole[role]) + '</div>' +
+        '<div class="share-label">전체의 ' + share.toLocaleString('ko-KR',{maximumFractionDigits:1}) + '%</div>' +
+        '<div class="track" role="img" aria-label="전체 돌봄시간 중 ' + role + ' 역할의 비율 ' + share.toFixed(1) + '%"><div class="fill" style="width:' + Math.min(100,share) + '%"></div></div>' +
+        '<div class="' + capacityClass + '">' + capacityText + '</div>';
+      membersEl.appendChild(article);
+    });
+    rowsEl.innerHTML = '';
+    taskData.forEach(function(item){
+      const tr = document.createElement('tr');
+      [item.name, item.count.toLocaleString('ko-KR') + '회', item.each.toLocaleString('ko-KR') + '분', formatHM(item.total), item.owner + ' 역할'].forEach(function(text){
+        const td = document.createElement('td');
+        td.textContent = text;
+        tr.appendChild(td);
+      });
+      rowsEl.appendChild(tr);
+    });
+    statusEl.textContent = outOfRange.length ? '입력 범위를 확인하세요. ' + Array.from(new Set(outOfRange)).join(' · ') + '로 계산했습니다.' : '계산 완료. 입력한 값은 이 화면에서만 사용 중입니다.';
+  }
+  document.querySelectorAll('#tasks input, #tasks select, .capacity-input').forEach(function(el){
+    el.addEventListener('input', render);
+    el.addEventListener('change', render);
+  });
+  document.getElementById('largeText').addEventListener('click', function(){
+    const on = document.body.classList.toggle('large');
+    this.setAttribute('aria-pressed', String(on));
+    this.textContent = on ? '큰 글씨 끄기' : '큰 글씨 켜기';
+  });
+  document.getElementById('fillExample').addEventListener('click', function(){
+    const sample = {
+      checkin:[8,15,'A'], meals:[8,45,'B'], errands:[4,60,'B'], outing:[2,90,'C'], admin:[3,30,'A']
+    };
+    Object.keys(sample).forEach(function(key){
+      const card = document.querySelector('[data-task="' + key + '"]');
+      card.querySelector('.count').value = sample[key][0];
+      card.querySelector('.minutes').value = sample[key][1];
+      card.querySelector('.owner').value = sample[key][2];
+    });
+    document.getElementById('cap-A').value = '8';
+    document.getElementById('cap-B').value = '10';
+    document.getElementById('cap-C').value = '6';
+    render();
+  });
+  document.getElementById('clearAll').addEventListener('click', function(){
+    document.querySelectorAll('#tasks .count, #tasks .minutes').forEach(function(el){el.value='0';});
+    document.querySelectorAll('#tasks .owner').forEach(function(el){el.value='A';});
+    document.querySelectorAll('.capacity-input').forEach(function(el){el.value='';});
+    render();
+    document.getElementById('task-entry').scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  document.getElementById('printPage').addEventListener('click', function(){window.print();});
+  render();
+})();
+</script>
+</body>
+</html>
